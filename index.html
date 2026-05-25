@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>TRUE NORTH | Premium Lighting</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .category-card:hover .image-zoom {
+            transform: scale(1.05);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#fed488",
+                        "error-container": "#ffdad6",
+                        "surface": "#f9f9fb",
+                        "surface-container-high": "#e8e8ea",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#858383",
+                        "primary-fixed": "#e5e2e1",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#c9c6c5",
+                        "tertiary-container": "#1b1c1c",
+                        "primary": "#000000",
+                        "on-surface-variant": "#444748",
+                        "surface-container": "#eeeef0",
+                        "outline-variant": "#c4c7c7",
+                        "surface-tint": "#5f5e5e",
+                        "tertiary-fixed": "#e4e2e2",
+                        "on-surface": "#1a1c1d",
+                        "surface-bright": "#f9f9fb",
+                        "secondary-fixed-dim": "#e9c176",
+                        "on-error-container": "#93000a",
+                        "background": "#f9f9fb",
+                        "on-primary": "#ffffff",
+                        "secondary": "#775a19",
+                        "on-tertiary-container": "#848484",
+                        "inverse-surface": "#2f3132",
+                        "tertiary": "#000000",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-secondary-container": "#785a1a",
+                        "on-secondary-fixed": "#261900",
+                        "on-background": "#1a1c1d",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d9dadc",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "inverse-on-surface": "#f0f0f2",
+                        "surface-variant": "#e2e2e4",
+                        "on-primary-fixed": "#1c1b1b",
+                        "surface-container-highest": "#e2e2e4",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "primary-container": "#1c1b1b",
+                        "outline": "#747878",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#ffdea5",
+                        "surface-container-low": "#f3f3f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "grid-margin-desktop": "80px",
+                        "section-gap-desktop": "120px",
+                        "container-max-width": "1440px",
+                        "base": "8px",
+                        "grid-gutter": "24px",
+                        "section-gap-mobile": "64px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm transition-all duration-300 ease-in-out">
+        <div class="flex justify-center items-center px-grid-margin-desktop py-6 max-w-container-max-width mx-auto">
+            <div class="flex items-center gap-12">
+                <a class="font-headline-md text-headline-md tracking-tighter font-bold text-tertiary dark:text-surface-bright uppercase"
+                    href="#" style="justify-content: center;">TRUE NORTH</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover"
+                    data-alt="A wide-angle, cinematic interior shot of a minimalist high-end living space featuring sculptural pendant lighting. The scene is illuminated with warm, diffused rays of light cutting through a cool-toned atmospheric haze. The aesthetic is extremely premium and polished, showcasing the interplay of shadows and soft textures in a palette of deep charcoals, architectural grays, and soft amber light."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7rb1fHn3H5CQ8SK58EItpY8El0gbuZKb-f8ytP4BhFwdsmeXfq_q86EamjHFwxVtwCIPxmTsrbbyNHlNTKPqaMkzRU0IRBEceluzfVYgxoQUls1eCY1BsjUld3Tm0IBWUepncBX3SXuxgaoAWlsPuoPFJrkux_83QLbZgqvUq-_mg2TKcrejqltKn2MVpqYk_FYnuL5YJi7WYlsH2pYZha8HLANQ0rKlAk8BlUkijdALya9vKKuJ0DU69hTJ2EZ1B0_kInaHt7os" />
+                <div class="absolute inset-0 bg-black/40"></div>
+            </div>
+            <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+                <h1 class="font-display-lg text-display-lg text-white mb-6 reveal-on-scroll">Engineered for
+                    Clarity,<br />Designed for Atmosphere</h1>
+                <p class="font-body-lg text-body-lg text-white/90 mb-10 max-w-2xl mx-auto reveal-on-scroll"
+                    style="transition-delay: 200ms;">Experience technical precision and aesthetic elegance through our
+                    curated lighting collections, crafted for the most discerning spaces.</p>
+                <div class="flex flex-col md:flex-row gap-6 justify-center items-center reveal-on-scroll"
+                    style="transition-delay: 400ms;">
+                    
+                    <a href="#showroom"
+                        class="border border-white text-white px-10 py-4 rounded-lg font-body-md hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-[1.02] inline-block">
+                        Our Showroom
+                    </a>
+                </div>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white animate-bounce">
+                <span class="material-symbols-outlined">expand_more</span>
+            </div>
+        </section>
+        <!-- Categories Section -->
+        <section class="py-section-gap-desktop px-grid-margin-desktop max-w-container-max-width mx-auto"
+            id="collections">
+            <div class="mb-16">
+                <span class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em] mb-4 block">Refined
+                    Selection</span>
+                <h2 class="font-headline-lg text-headline-lg text-primary">Curated Collections</h2>
+            </div>
+            <!-- Bento Grid Categories -->
+            <div class="grid grid-cols-12 gap-grid-gutter">
+                <!-- Large Card 1 -->
+                <div
+                    class="col-span-12 md:col-span-7 category-card group cursor-pointer relative overflow-hidden rounded-xl h-[600px] reveal-on-scroll">
+                    <img class="image-zoom w-full h-full object-cover transition-transform duration-700"
+                        data-alt="Close up detail of an ornate modern chandelier with crystal elements and warm led lighting. The image captures the technical precision of the metalwork against a soft, dark blurred background. A high-key luxury aesthetic with sharp focus on engineering details and luxurious materials in a minimalist setting."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-qkhqeGIuAi5I7EQSQKRdDi4ZwH0Slw0x-kwCNxSbTFQj-dVNZbvZvgCaBO0KqYwlzR5Peo8SBjeEk3-VPfcxtRAfomWwb74cbcTFetg-xHniC5uaOiVvxeYw-RlmHV_m8ssSqQE_fljlXsBrAM3Rj-r7nbphvZ954Ok8qSDZ0vMT4m0kDWdMbU1HiouUhdhmuEa3cmkSYGovTCW-6djOS2KVifJUF5PkPAfPeeLqCJWoqHIRs4gRmgKCF9qpnLNU0_33BC58DxQ" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-12 flex flex-col justify-end">
+                        <h3 class="font-headline-lg text-white mb-2">Chandeliers</h3>
+                        <p class="text-white/70 max-w-md mb-6">Masterpieces of luminosity designed to define grand
+                            spaces with sculptural elegance.</p>
+                    
+                    </div>
+                </div>
+                <!-- Small Card 1 -->
+                <div class="col-span-12 md:col-span-5 category-card group cursor-pointer relative overflow-hidden rounded-xl h-[600px] reveal-on-scroll"
+                    style="transition-delay: 150ms;">
+                    <img class="image-zoom w-full h-full object-cover transition-transform duration-700"
+                        data-alt="Modern minimal pendant light hanging in a contemporary concrete interior. The light casts a soft pool of illumination downwards onto a textured wooden table. The aesthetic is clean, industrial yet warm, with a focus on geometric simplicity and architectural shadows."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6TACwpqhIt61bybST1gCsUQMGs9YMpj0SFHUsJ5sacikljAelM-a5zrbiAKjFEJsN7qeNNyxADZ9xud7XkKcu_t7wVIpmVuGflQnqTjF-kOBXjwVea1O6KCXFmLtL4r483bHwlMRhwUrqnJm8hiBPe51rEf-w28jISGRjraRNlMq7GfhqQJUufubEMDzxQLNEEMuqVmijfT9WYNTwKKowQH15-MrpNhUl-U3ajoN_uN85WKJoUZG5dY8_o1tjv_WZlzckK8t_gCo" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-12 flex flex-col justify-end">
+                        <h3 class="font-headline-lg text-white mb-2">Pendants</h3>
+                        <p class="text-white/70 max-w-xs mb-6">Symmetry and focus for modern environments.</p>
+                    
+                    </div>
+                </div>
+                <!-- Small Card 2 -->
+                <div
+                    class="col-span-12 md:col-span-5 category-card group cursor-pointer relative overflow-hidden rounded-xl h-[600px] reveal-on-scroll">
+                    <img class="image-zoom w-full h-full object-cover transition-transform duration-700"
+                        data-alt="A minimal wall sconce with a brushed brass finish emitting a warm halo of light against a textured plaster wall. The lighting is soft and indirect, creating a calm and sophisticated mood typical of luxury hospitality interiors. Meticulous focus on the metal finish and the quality of light gradient."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE5zJEMzAetlqZLMNjPVq9NhlZcKfzhoTc3l7-5nV7v6UxJEJUeouuhXcA6bMtqABbnWU4_4lQcUA3aNNDl9CTXx4t-c5Vp3oF2ez47qK0v0PQRo3Ou3lvU0_pt-zs_q_B-BHF4Xc7EmBzyqgb-_DZwqdWHVabX6BSvXH5oQajCCl5yPpuuSi8VcyIzUvGTGQs1XbCjfFr9IF6zxf9mxOe7eH7Uzi4BMV3Dibd8dJTD9LO0FVUqbZy_B1M4BKetGmXDDopfw_3Jio" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-12 flex flex-col justify-end">
+                        <h3 class="font-headline-lg text-white mb-2">Wall Sconces</h3>
+                        <p class="text-white/70 max-w-xs mb-6">Accentuate architecture with indirect glow.</p>
+                    
+                    </div>
+                </div>
+                <!-- Large Card 2 -->
+                <div class="col-span-12 md:col-span-7 category-card group cursor-pointer relative overflow-hidden rounded-xl h-[600px] reveal-on-scroll"
+                    style="transition-delay: 150ms;">
+                    <img class="image-zoom w-full h-full object-cover transition-transform duration-700"
+                        data-alt="A series of flush mount ceiling lights in a minimalist white hallway. The perspective creates a sense of depth and rhythm, highlighting the seamless integration of lighting into the ceiling. The palette is bright and airy with high-key lighting, emphasizing a clean and precise architectural style."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdhY2fUg_1MK4YaRLKCHtnbhQOpTxJvJuzRA85UsVqhxabI0oJtdBNhCeCtuywWu2MHQ0nbi669nwzLpXRzzvLTB0cMtBLNeyq5xj_hcWXY3PK6pomVC3ViaXwdIZvghgFY38OVZILECqqltsdS5lO9dnKWkhPQLKpHA5_sVjJ5QUkfho2PpH1ZSBkCmsi0UejAMUuICthy_A9Q3VJMmvlvAapCpJ7tLFefFc-R6ZqnzM1i5SGLuHhch2LN-C9HsiKIlDyLU5-lHw" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-12 flex flex-col justify-end">
+                        <h3 class="font-headline-lg text-white mb-2">Flush Mounts</h3>
+                        <p class="text-white/70 max-w-md mb-6">Seamlessly integrated luminosity for low ceilings and
+                            refined passages.</p>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Showroom Section -->
+        <section id="showroom" class="bg-surface-container py-section-gap-desktop">
+            <div
+                class="px-grid-margin-desktop max-w-container-max-width mx-auto grid grid-cols-12 gap-grid-gutter items-center">
+                <div class="col-span-12 md:col-span-5 reveal-on-scroll">
+                    <span class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em] mb-4 block">The
+                        Experience</span>
+                    <h2
+                        class="font-display-lg text-headline-lg md:text-display-lg-mobile lg:text-display-lg text-primary mb-8">
+                        Visit Our Showroom</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant mb-10">Experience the quality of our
+                        engineering in person. Our flagship studio offers a curated environment where light meets
+                        architecture in its purest form.</p>
+                    <div class="space-y-6 mb-12">
+                        <div class="flex gap-4">
+                            <span class="material-symbols-outlined text-primary">location_on</span>
+                            <div>
+                                <p class="font-bold text-primary">North Star Studio</p>
+                                <p class="text-on-surface-variant">42 Lighting Avenue, Design District<br />Minneapolis,
+                                    MN 55401</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="material-symbols-outlined text-primary">schedule</span>
+                            <div>
+                                <p class="font-bold text-primary">Hours</p>
+                                <p class="text-on-surface-variant">Mon — Fri: 09:00 - 18:00<br />Sat: 10:00 - 16:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="bg-primary text-on-primary px-10 py-4 rounded-lg font-body-md hover:bg-opacity-90 transition-all">Book
+                        Private Consultation</button>
+                </div>
+                <div class="col-span-12 md:col-span-7 relative h-[600px] rounded-xl overflow-hidden reveal-on-scroll"
+                    style="transition-delay: 200ms;">
+                    <img class="w-full h-full object-cover"
+                        data-alt="A wide-angle shot of a high-end designer lighting showroom. Minimalist displays show various pendant lights and sconces against a neutral background. The floor is polished concrete and the walls are a warm grey. The lighting is precise, highlighting each product as a piece of art. The atmosphere is quiet, spacious, and professional."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAApNKvrF3SOJ2IIIEGuJLHxUOHuaA_etvTTtlaK3w-O3CKhZSOHzCHpRq2eSWAZ7QvC8EdljcQQBMxFg-yj6cWb4_86LCv8KLIqE3klTJrnjl8ZyDxLFtFIOSv20xwUb4aglGMYeO1l46oGpWn_DAZuMV8KB9eRnIvIWNZx4eLKe4Igl_4U04cQ5pGslvZU4rWAK6YJJnx7RGGBZeGMLTeR2lVxWk3XX5xknGvLSBMk4hHxodiT1fxFA0Q2L0hOl5JeNQTJ53SltQ" />
+                    <div class="absolute bottom-8 right-8 bg-white/90 glass-effect p-6 rounded-lg max-w-xs shadow-lg">
+                        <p class="font-label-sm text-primary italic">"Light is not just a utility; it's the soul of the
+                            room."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-bright dark:bg-tertiary w-full py-section-gap-desktop border-t border-outline-variant">
+        <div class="grid grid-cols-12 gap-grid-gutter px-grid-margin-desktop max-w-container-max-width mx-auto">
+            <div class="col-span-12 lg:col-span-4 mb-12 lg:mb-0">
+                <a class="font-headline-md text-headline-md font-bold text-primary dark:text-surface-bright uppercase block mb-6"
+                    href="#">TRUE NORTH</a>
+                <p class="font-body-md text-on-surface-variant max-w-xs">Precision lighting for architects, designers,
+                    and visionaries.</p>
+                <div class="flex gap-4 mt-8">
+                    <a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span
+                            class="material-symbols-outlined">public</span></a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span
+                            class="material-symbols-outlined">share</span></a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span
+                            class="material-symbols-outlined">alternate_email</span></a>
+                </div>
+            </div>
+            <div class="col-span-6 md:col-span-4 lg:col-span-2">
+                <h4 class="font-label-sm text-label-sm text-primary mb-6 uppercase tracking-widest">Collections</h4>
+                <ul class="space-y-4 font-body-md text-on-surface-variant">
+                    <li><a class="hover:text-primary transition-colors" href="#">Chandeliers</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Pendants</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Wall Sconces</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Outdoor</a></li>
+                </ul>
+            </div>
+            <div class="col-span-6 md:col-span-4 lg:col-span-2">
+                <h4 class="font-label-sm text-label-sm text-primary mb-6 uppercase tracking-widest">Company</h4>
+                <ul class="space-y-4 font-body-md text-on-surface-variant">
+                    <li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Press</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Shipping &amp; Returns</a></li>
+                </ul>
+            </div>
+            <div class="col-span-12 md:col-span-4 lg:col-span-4 mt-12 md:mt-0">
+                <h4 class="font-label-sm text-label-sm text-primary mb-6 uppercase tracking-widest">Professional
+                    services</h4>
+                <p class="font-body-md text-on-surface-variant mb-6">Inquire about trade accounts and custom
+                    architectural installations.</p>
+                <a class="font-bold text-primary border-b-2 border-primary pb-1 hover:opacity-70 transition-opacity"
+                    href="mailto:trade@truenorth.com">trade@truenorth.com</a>
+            </div>
+            <div
+                class="col-span-12 border-t border-outline-variant/30 mt-20 pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">© 2024 TRUE NORTH LIGHTING. ALL
+                    RIGHTS RESERVED.</p>
+                <div class="flex gap-8 font-label-sm text-label-sm text-on-surface-variant uppercase">
+                    <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                    <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Reveal on scroll logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // Navbar interaction
+        let lastScroll = 0;
+        const nav = document.querySelector('nav');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll <= 0) {
+                nav.classList.remove('shadow-lg');
+                nav.style.transform = 'translateY(0)';
+                return;
+            }
+
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                // Scrolling down
+                nav.style.transform = 'translateY(-100%)';
+            } else {
+                // Scrolling up
+                nav.style.transform = 'translateY(0)';
+                nav.classList.add('shadow-lg');
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+
+</html>
